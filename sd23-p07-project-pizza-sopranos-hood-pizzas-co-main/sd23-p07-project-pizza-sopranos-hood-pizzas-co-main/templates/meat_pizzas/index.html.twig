@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Meat Pizzas - Hood Pizzas{% endblock %}
+
+{% block body %}
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center">
+            <h5 class="section-title ff-secondary text-center text-primary fw-normal">Our Menu</h5>
+            <h1 class="mb-5">Meat Pizzas</h1>
+        </div>
+        <div class="row g-4">
+            {% for pizza in pizzas %}
+            <div class="col-lg-4 col-md-6">
+                <div class="menu-item">
+                    <div class="menu-img">
+                        <img class="img-fluid" src="{{ asset('images/' ~ pizza.image) }}" alt="{{ pizza.name }}">
+                    </div>
+                    <div class="menu-text">
+                        <h4 class="mb-2">{{ pizza.name }}</h4>
+                        <p class="text-muted mb-2">{{ pizza.description }}</p>
+                        <p class="price mb-0">€{{ pizza.price }}</p>
+                        <a href="{{ path('app_pizza_detail', {'id': pizza.id}) }}" class="btn btn-primary mt-2">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

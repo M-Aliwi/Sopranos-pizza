@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ pizza.name }} - Hood Pizzas{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-md-6">
+                <img src="{{ asset('images/' ~ pizza.image) }}" alt="{{ pizza.name }}" class="img-fluid rounded">
+            </div>
+            <div class="col-md-6">
+                <h1 class="mb-4">{{ pizza.name }}</h1>
+                <p class="lead">{{ pizza.description }}</p>
+                
+                <form action="{{ path('app_add_to_cart', {'id': pizza.id}) }}" method="post" class="mt-4">
+                    <div class="mb-4">
+                        <label for="size" class="form-label">Select Size</label>
+                        <select name="size" id="size" class="form-select" required>
+                            <option value="">Choose a size...</option>
+                            {% for size in sizes %}
+                                <option value="{{ size.id }}" data-multiplier="{{ size.priceMultiplier }}">
+                                    {{ size.name }} ({{ size.diameter }}cm) - {{ (pizza.price * size.priceMultiplier)|number_format(2) }}€
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        Add to Cart
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

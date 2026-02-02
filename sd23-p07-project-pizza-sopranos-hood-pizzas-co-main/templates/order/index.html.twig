@@ -1,0 +1,89 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block body %}
+    <div class="container-xxl py-5 bg-dark hero-header mb-5">
+        <div class="container text-center my-5 pt-5 pb-4">
+            <h1 class="display-3 text-white mb-3 animated slideInDown">Checkout</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center text-uppercase">
+                    <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="{{ path('app_cart') }}">Cart</a></li>
+                    <li class="breadcrumb-item text-white active" aria-current="page">Checkout</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container-xxl py-5">
+        {% if not app.user %}
+            <div class="alert alert-info">
+                <p class="mb-0">Please <a href="{{ path('app_login') }}">log in</a> to place an order.</p>
+            </div>
+        {% else %}
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Delivery Information</h5>
+                            {{ form_start(form, {'attr': {'class': 'needs-validation'}}) }}
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        {{ form_label(form.firstName) }}
+                                        {{ form_widget(form.firstName) }}
+                                        {{ form_errors(form.firstName) }}
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        {{ form_label(form.lastName) }}
+                                        {{ form_widget(form.lastName) }}
+                                        {{ form_errors(form.lastName) }}
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    {{ form_label(form.email) }}
+                                    {{ form_widget(form.email) }}
+                                    {{ form_errors(form.email) }}
+                                </div>
+                                <div class="mb-3">
+                                    {{ form_label(form.phone) }}
+                                    {{ form_widget(form.phone) }}
+                                    {{ form_errors(form.phone) }}
+                                </div>
+                                <div class="mb-3">
+                                    {{ form_label(form.street) }}
+                                    {{ form_widget(form.street) }}
+                                    {{ form_errors(form.street) }}
+                                </div>
+                                <div class="mb-3">
+                                    {{ form_label(form.postcode) }}
+                                    {{ form_widget(form.postcode) }}
+                                    {{ form_errors(form.postcode) }}
+                                </div>
+                                <button type="submit" class="btn btn-primary">Place Order</button>
+                            {{ form_end(form) }}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Order Summary</h5>
+                            {% for item in app.session.get('cart', []) %}
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>{{ item.pizza.name }} x {{ item.quantity }}</span>
+                                    <span>€{{ item.subtotal }}</span>
+                                </div>
+                            {% endfor %}
+                            <hr>
+                            <div class="d-flex justify-content-between mb-3">
+                                <strong>Total</strong>
+                                <strong>€{{ total }}</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
